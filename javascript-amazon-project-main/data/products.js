@@ -656,5 +656,45 @@ const products = [
       "apparel",
       "mens"
     ]
+  },
+  {
+    id: "bc2847e9-5323-403f-b7cf-57fde015a955",
+    image: "images/products/backpack.jpg",
+    name: "KickTheJS Backpack",
+    rating: {
+      stars: 1.0,
+      count: 9999
+    },
+    priceCents: 6969,
+    keywords: [
+      "backpacks"
+    ]
+  },
+  {
+    id: "bc2847e9-6666-403f-b7cf-57fde015a955",
+    image: "images/products/umbrella.jpg",
+    name: "KickTheJS Umbrella",
+    rating: {
+      stars: 2.5,
+      count: 2525
+    },
+    priceCents: 2525,
+    keywords: [
+      "umbrellas"
+    ]
+  },
+    {
+    id: "bc2847e9-6666-403f-b7cf-6969015a955",
+    image: "images/products/low-profile-keyboard.jpg",
+    name: "KickTheJS Keyboard",
+    rating: {
+      stars: 5.0,
+      count: 8312
+    },
+    priceCents: 30000,
+    keywords: [
+      "computer",
+      "keyboards"
+    ]
   }
 ];
