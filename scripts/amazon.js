@@ -60,7 +60,7 @@ productsGridElement.innerHTML = productsHTML;
 document.querySelectorAll('.js-add-to-cart-button')
   .forEach((button) => {
     button.addEventListener('click', () => {
-      const productId = button.dataset.productId;
+      const { productId } = button.dataset;
       const quantitySelectorElement = document.querySelector(`.js-quantity-selector-${productId}`);
       const quantitySelected = Number(quantitySelectorElement.value);
 
@@ -77,7 +77,7 @@ document.querySelectorAll('.js-add-to-cart-button')
       } else {
         cart.push({
           id: productId,
-          quantity: quantitySelected
+          quantity
         });
       }
       calculateQuantity();
