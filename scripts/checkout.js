@@ -2,13 +2,18 @@ import { cart, countCartItems, removeFromCart, updateQuantity } from "../data/ca
 import { products } from "../data/products.js";
 import { centsToDolars } from "./utils/money.js";
 
+function removeCartItemFromDOM(productId) {
+  removeFromCart(productId);
+  document.querySelector(`.js-cart-item-container-${productId}`).remove();
+  document.querySelector('.js-checkout').innerHTML = countCartItems();
+}
+
 function deleteCartItem() {
   document.querySelectorAll('.js-delete-link')
     .forEach((link) => {
       link.addEventListener('click', () => {
         const { productId } = link.dataset;
-        removeFromCart(productId);
-        document.querySelector(`.js-cart-item-container-${productId}`).remove();
+        removeCartItemFromDOM(productId);
       });
     });
 }
@@ -33,10 +38,11 @@ function saveCartItem() {
           .classList.remove('is-editing-quantity');
 
         const newQuantity = Number(document.querySelector(`.js-quantity-input-${productId}`).value);
-        updateQuantity(productId, newQuantity);
 
+        updateQuantity(productId, newQuantity);
         document.querySelector('.js-checkout')
           .innerHTML = countCartItems();
+
 
         document.querySelector(`.js-quantity-label-${productId}`)
           .innerHTML = newQuantity;
@@ -73,7 +79,7 @@ cart.forEach((cartItem) => {
               data-product-id="${product.id}">
                 Update
               </span>
-              <input class="quantity-input js-quantity-input-${product.id}" value="${cartItem.quantity}">
+              <input type="number" min="0" max="100" class="quantity-input js-quantity-input-${product.id}" value="${cartItem.quantity}">
               <span class="save-quantity-link link-primary js-save-link"
               data-product-id="${product.id}">
                 Save
