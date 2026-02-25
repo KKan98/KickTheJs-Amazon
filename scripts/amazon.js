@@ -3,6 +3,7 @@ import { products } from '../data/products.js';
 import { centsToDolars } from './utils/money.js';
 
 let productsHTML = '';
+calculateQuantity();
 
 products.forEach((product) => {
   productsHTML += `

@@ -18,7 +18,7 @@ function deleteCartItem() {
 function renderCartOrder() {
   let orderSummaryHTML = '';
   cart.forEach((cartItem) => {
-    const product = products.find((element) => cartItem.productId === element.id );
+    const product = products.find((element) => cartItem.id === element.id );
     orderSummaryHTML += 
     `
       <div class="cart-item-container">
