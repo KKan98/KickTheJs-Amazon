@@ -13,6 +13,37 @@ function deleteCartItem() {
     });
 }
 
+function updateCartItem() {
+  document.querySelectorAll('.js-update-link')
+    .forEach((link) => {
+      link.addEventListener('click', () => {
+        const { productId } = link.dataset;
+        document.querySelector(`.js-cart-item-container-${productId}`)
+          .classList.add('is-editing-quantity');
+      });
+    });
+}
+
+function saveCartItem() {
+  document.querySelectorAll('.js-save-link')
+    .forEach((link) => {
+      link.addEventListener('click', () => {
+        const { productId } = link.dataset;
+        document.querySelector(`.js-cart-item-container-${productId}`)
+          .classList.remove('is-editing-quantity');
+
+        const newQuantity = Number(document.querySelector(`.js-quantity-input-${productId}`).value);
+        updateQuantity(productId, newQuantity);
+
+        document.querySelector('.js-checkout')
+          .innerHTML = countCartItems();
+
+        document.querySelector(`.js-quantity-label-${productId}`)
+          .innerHTML = newQuantity;
+      });
+    });
+}
+
 let orderSummaryHTML = '';
 cart.forEach((cartItem) => {
   const product = products.find((element) => cartItem.id === element.id );
@@ -105,34 +136,9 @@ cart.forEach((cartItem) => {
 document.querySelector('.js-order-summary')
   .innerHTML = orderSummaryHTML;
 
-  deleteCartItem();
+deleteCartItem();
+updateCartItem();
+saveCartItem();
 
-document.querySelectorAll('.js-update-link')
-  .forEach((link) => {
-    link.addEventListener('click', () => {
-      const { productId } = link.dataset;
-      document.querySelector(`.js-cart-item-container-${productId}`)
-        .classList.add('is-editing-quantity');
-    });
-  });
-
-document.querySelectorAll('.js-save-link')
-  .forEach((link) => {
-    link.addEventListener('click', () => {
-      const { productId } = link.dataset;
-      document.querySelector(`.js-cart-item-container-${productId}`)
-        .classList.remove('is-editing-quantity');
-
-      const newQuantity = Number(document.querySelector(`.js-quantity-input-${productId}`).value);
-      updateQuantity(productId, newQuantity);
-      
-      document.querySelector('.js-checkout')
-        .innerHTML = countCartItems();
-      
-      document.querySelector(`.js-quantity-label-${productId}`)
-        .innerHTML = newQuantity;
-    });
-  });
-
-  document.querySelector('.js-checkout')
-    .innerHTML = countCartItems();
+document.querySelector('.js-checkout')
+  .innerHTML = countCartItems();
