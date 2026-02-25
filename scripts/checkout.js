@@ -1,4 +1,4 @@
-import { cart, removeFromCart } from "../data/cart.js";
+import { cart, countCartItems, removeFromCart } from "../data/cart.js";
 import { products } from "../data/products.js";
 import { centsToDolars } from "./utils/money.js";
 
@@ -103,4 +103,7 @@ function renderCartOrder() {
     .innerHTML = orderSummaryHTML;
 
     deleteCartItem();
+
+    document.querySelector('.js-checkout')
+      .innerHTML = countCartItems();
 }

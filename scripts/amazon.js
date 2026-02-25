@@ -1,9 +1,9 @@
-import { cart, addToCart } from '../data/cart.js';
+import { addToCart, countCartItems } from '../data/cart.js';
 import { products } from '../data/products.js';
 import { centsToDolars } from './utils/money.js';
 
 let productsHTML = '';
-calculateQuantity();
+updateCartQuantity();
 
 products.forEach((product) => {
   productsHTML += `
@@ -62,13 +62,9 @@ products.forEach((product) => {
 const productsGridElement = document.querySelector('.js-products-grid');
 productsGridElement.innerHTML = productsHTML;
 
-function calculateQuantity() {
-  let cartQuantity = 0;
-  cart.forEach((cartItem) => {
-    cartQuantity += cartItem.quantity;
-  });
+function updateCartQuantity() {
   document.querySelector('.js-cart-quantity')
-    .innerHTML = cartQuantity;
+    .innerHTML = countCartItems() === 0 ? '' : countCartItems();
 }
 
 let addedMessageTimeoutId = {};
@@ -95,7 +91,7 @@ document.querySelectorAll('.js-add-to-cart-button')
       const quantity = Number(quantitySelectorElement.value);
 
       addToCart(productId, quantity);
-      calculateQuantity();
+      updateCartQuantity();
       displayAddedCheckmark(productId);
     });
 });
