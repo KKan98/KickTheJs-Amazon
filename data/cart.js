@@ -25,6 +25,12 @@ export function countCartItems() {
   return cartQuantity;
 }
 
+export function updateQuantity(productId, newQuantity) {
+  const item = cart.find((item) => item.id === productId);
+  if(item) item.quantity = newQuantity;
+  saveToStorage();
+}
+
 function saveToStorage() {
   localStorage.setItem('cart', JSON.stringify(cart));
 }
