@@ -3,9 +3,9 @@ export let cart =  JSON.parse(localStorage.getItem('cart')) || [];
 export function addToCart(id, quantity) {
   const matchingItem = cart.find((cartItem) =>cartItem.id === id
   );
-
+  const deliveryOptionId = '1';
   if(matchingItem) matchingItem.quantity += quantity;
-  else cart.push({ id, quantity });
+  else cart.push({ id, quantity, deliveryOptionId });
 
   saveToStorage();
 }
