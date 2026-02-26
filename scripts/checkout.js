@@ -1,4 +1,4 @@
-import { cart, countCartItems, removeFromCart, updateQuantity } from "../data/cart.js";
+import { cart, countCartItems, removeFromCart, updateQuantity, updateDeliveryOption } from "../data/cart.js";
 import { products } from "../data/products.js";
 import { centsToDolars } from "./utils/money.js";
 import dayjs from "https://unpkg.com/dayjs@1.11.10/esm/index.js";
@@ -56,6 +56,17 @@ function saveCartItem() {
     });
 }
 
+function updateCartItemDeliveryOption() {
+  document.querySelectorAll('.js-delivery-option')
+    .forEach((deliveryOption) => {
+      const { productId, deliveryOptionId } = deliveryOption.dataset;
+            deliveryOption.addEventListener('click', () => {
+          updateDeliveryOption(productId, deliveryOptionId);
+          console.log(cart, productId, deliveryOptionId);
+        });
+    });
+}
+
 let orderSummaryHTML = '';
 cart.forEach((cartItem) => {
   const deliveryOption = deliveryOptions.find((element) => cartItem.deliveryOptionId === element.id);
@@ -67,7 +78,7 @@ cart.forEach((cartItem) => {
   orderSummaryHTML += 
   `
     <div class="cart-item-container js-cart-item-container-${product.id}">
-      <div class="delivery-date">
+      <div class="delivery-date js-delivery-date-${product.id}">
         Delivery date: ${dateString}
       </div>
 
@@ -124,7 +135,9 @@ function deliveryOptionsHTML(productId, cartItem) {
       : `$${centsToDolars(deliveryOption.priceCents)} -` ;
     const isChecked = deliveryOption.id === cartItem.deliveryOptionId;
     html += `
-      <div class="delivery-option">
+      <div class="delivery-option js-delivery-option"
+      data-product-id=${productId}
+      data-delivery-option-id=${deliveryOption.id}>
         <input type="radio" 
           ${isChecked ? 'checked' : ''}
           class="delivery-option-input"
@@ -149,6 +162,7 @@ document.querySelector('.js-order-summary')
 deleteCartItem();
 updateCartItem();
 saveCartItem();
+updateCartItemDeliveryOption();
 
 document.querySelector('.js-checkout')
   .innerHTML = countCartItems();

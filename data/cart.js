@@ -1,8 +1,7 @@
 export let cart =  JSON.parse(localStorage.getItem('cart')) || [];
 
 export function addToCart(id, quantity) {
-  const matchingItem = cart.find((cartItem) =>cartItem.id === id
-  );
+  const matchingItem = findInCart(id);
   const deliveryOptionId = '1';
   if(matchingItem) matchingItem.quantity += quantity;
   else cart.push({ id, quantity, deliveryOptionId });
@@ -26,11 +25,21 @@ export function countCartItems() {
 }
 
 export function updateQuantity(productId, newQuantity) {
-  const item = cart.find((item) => item.id === productId);
+  const item = findInCart(productId);
   if(item) item.quantity = newQuantity;
+  saveToStorage();
+}
+
+export function updateDeliveryOption(productId, deliveryOption) {
+  const item = findInCart(productId);
+  item.deliveryOptionId = deliveryOption;
   saveToStorage();
 }
 
 function saveToStorage() {
   localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+function findInCart(productId) {
+  return cart.find((item) => item.id === productId);
 }
