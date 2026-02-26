@@ -1,6 +1,6 @@
 import { addToCart, countCartItems } from '../data/cart.js';
 import { products } from '../data/products.js';
-import { centsToDolars } from './utils/money.js';
+import { centsToDollars } from './utils/money.js';
 
 let productsHTML = '';
 updateCartQuantity();
@@ -14,7 +14,7 @@ products.forEach((product) => {
       </div>
 
       <div class="product-name limit-text-to-2-lines">
-        ${product.name} - 6 Pairs
+        ${product.name}
       </div>
 
       <div class="product-rating-container">
@@ -26,7 +26,7 @@ products.forEach((product) => {
       </div>
 
       <div class="product-price">
-        $${centsToDolars(product.priceCents)}
+        $${centsToDollars(product.priceCents)}
       </div>
 
       <div class="product-quantity-container">

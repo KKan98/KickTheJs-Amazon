@@ -1,3 +1,3 @@
-export function centsToDolars(priceCents) {
-  return (priceCents / 100).toFixed(2);
+export function centsToDollars(priceCents) {
+  return (Math.round(priceCents) / 100).toFixed(2);
 }

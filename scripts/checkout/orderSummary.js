@@ -1,18 +1,19 @@
 import { cart, countCartItems, removeFromCart, updateQuantity, updateDeliveryOption } from "../../data/cart.js";
-import { products } from "../../data/products.js";
-import { centsToDolars } from "../utils/money.js";
+import { getProduct } from "../../data/products.js";
+import { centsToDollars } from "../utils/money.js";
 import dayjs from "https://unpkg.com/dayjs@1.11.10/esm/index.js";
-import { deliveryOptions } from "../../data/deliveryOptions.js";
+import { deliveryOptions, getDeliveryOption } from "../../data/deliveryOptions.js";
+import renderPaymentSummary from "./paymentSummary.js";
 
 export default function renderOrderSummary() {
   let orderSummaryHTML = '';
   cart.forEach((cartItem) => {
-    const deliveryOption = deliveryOptions.find((element) => cartItem.deliveryOptionId === element.id);
+    const deliveryOption = getDeliveryOption(cartItem.deliveryOptionId);
     const today = dayjs();
     const deliveryDate = today.add(deliveryOption.deliveryDays, 'days');
     const dateString = deliveryDate.format('dddd, MMMM D');
     
-    const product = products.find((element) => cartItem.id === element.id );
+    const product = getProduct(cartItem.id);
     orderSummaryHTML += 
     `
       <div class="cart-item-container js-cart-item-container-${product.id}">
@@ -29,7 +30,7 @@ export default function renderOrderSummary() {
               ${product.name}
             </div>
             <div class="product-price">
-              $${centsToDolars(product.priceCents)}
+              $${centsToDollars(product.priceCents)}
             </div>
               <div class="product-quantity">
                 <span>
@@ -87,6 +88,7 @@ function deleteCartItem() {
       link.addEventListener('click', () => {
         const { productId } = link.dataset;
         removeCartItemFromDOM(productId);
+        renderPaymentSummary();
       });
     });
 }
@@ -112,17 +114,20 @@ function saveCartItem() {
 
         const newQuantity = Number(document.querySelector(`.js-quantity-input-${productId}`).value);
 
-        if(newQuantity < 1 || newQuantity > 100) {
-          return alert('Invalid quantity nubmer!');
+        if(newQuantity < 0 || newQuantity > 100) {
+          return alert('Quantity number should be between 0 and 100. Please choose applicable number.');
         }
 
         updateQuantity(productId, newQuantity);
-        document.querySelector('.js-checkout')
-          .innerHTML = countCartItems();
+        if(newQuantity === 0) removeCartItemFromDOM(productId)
+        else {
+          document.querySelector(`.js-quantity-label-${productId}`)
+            .innerHTML = newQuantity;
+          document.querySelector('.js-checkout')
+            .innerHTML = countCartItems();
+        }
 
-
-        document.querySelector(`.js-quantity-label-${productId}`)
-          .innerHTML = newQuantity;
+        renderPaymentSummary();
       });
     });
 }
@@ -134,6 +139,7 @@ function updateCartItemDeliveryOption() {
             deliveryOption.addEventListener('click', () => {
           updateDeliveryOption(productId, deliveryOptionId);
           renderOrderSummary();
+          renderPaymentSummary();
         });
     });
 }
@@ -146,12 +152,12 @@ function deliveryOptionsHTML(productId, cartItem) {
     const dateString = deliveryDate.format('dddd, MMMM D');
     const priceCents = deliveryOption.priceCents === 0 
       ? 'FREE'
-      : `$${centsToDolars(deliveryOption.priceCents)} -` ;
+      : `$${centsToDollars(deliveryOption.priceCents)} -` ;
     const isChecked = deliveryOption.id === cartItem.deliveryOptionId;
     html += `
       <div class="delivery-option js-delivery-option"
-      data-product-id=${productId}
-      data-delivery-option-id=${deliveryOption.id}>
+      data-product-id"=${productId}"
+      data-delivery-option-id="${deliveryOption.id}">
         <input type="radio" 
           ${isChecked ? 'checked' : ''}
           class="delivery-option-input"

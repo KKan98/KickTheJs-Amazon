@@ -36,10 +36,10 @@ export function updateDeliveryOption(productId, deliveryOption) {
   saveToStorage();
 }
 
-function saveToStorage() {
-  localStorage.setItem('cart', JSON.stringify(cart));
+export function findInCart(productId) {
+  return cart.find((item) => item.id === productId);
 }
 
-function findInCart(productId) {
-  return cart.find((item) => item.id === productId);
+function saveToStorage() {
+  localStorage.setItem('cart', JSON.stringify(cart));
 }
