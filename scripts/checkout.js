@@ -62,67 +62,81 @@ function updateCartItemDeliveryOption() {
       const { productId, deliveryOptionId } = deliveryOption.dataset;
             deliveryOption.addEventListener('click', () => {
           updateDeliveryOption(productId, deliveryOptionId);
-          console.log(cart, productId, deliveryOptionId);
+          renderOrderSummary();
         });
     });
 }
 
-let orderSummaryHTML = '';
-cart.forEach((cartItem) => {
-  const deliveryOption = deliveryOptions.find((element) => cartItem.deliveryOptionId === element.id);
-  const today = dayjs();
-  const deliveryDate = today.add(deliveryOption.deliveryDays, 'days');
-  const dateString = deliveryDate.format('dddd, MMMM D');
-  
-  const product = products.find((element) => cartItem.id === element.id );
-  orderSummaryHTML += 
-  `
-    <div class="cart-item-container js-cart-item-container-${product.id}">
-      <div class="delivery-date js-delivery-date-${product.id}">
-        Delivery date: ${dateString}
-      </div>
+function renderOrderSummary() {
+  let orderSummaryHTML = '';
+  cart.forEach((cartItem) => {
+    const deliveryOption = deliveryOptions.find((element) => cartItem.deliveryOptionId === element.id);
+    const today = dayjs();
+    const deliveryDate = today.add(deliveryOption.deliveryDays, 'days');
+    const dateString = deliveryDate.format('dddd, MMMM D');
+    
+    const product = products.find((element) => cartItem.id === element.id );
+    orderSummaryHTML += 
+    `
+      <div class="cart-item-container js-cart-item-container-${product.id}">
+        <div class="delivery-date js-delivery-date-${product.id}">
+          Delivery date: ${dateString}
+        </div>
 
-      <div class="cart-item-details-grid">
-        <img class="product-image"
-          src="${product.image}">
+        <div class="cart-item-details-grid">
+          <img class="product-image"
+            src="${product.image}">
 
-        <div class="cart-item-details">
-          <div class="product-name">
-            ${product.name}
-          </div>
-          <div class="product-price">
-            $${centsToDolars(product.priceCents)}
-          </div>
-            <div class="product-quantity">
-              <span>
-                Quantity: <span class="quantity-label js-quantity-label-${product.id}">${cartItem.quantity}</span>
-              </span>
-              <span class="update-quantity-link link-primary js-update-link"
-              data-product-id="${product.id}">
-                Update
-              </span>
-              <input type="number" min="0" max="100" class="quantity-input js-quantity-input-${product.id}" value="${cartItem.quantity}">
-              <span class="save-quantity-link link-primary js-save-link"
-              data-product-id="${product.id}">
-                Save
-              </span>
-              <span class="delete-quantity-link link-primary js-delete-link" 
-              data-product-id="${product.id}">
-                Delete
-              </span>
+          <div class="cart-item-details">
+            <div class="product-name">
+              ${product.name}
             </div>
-          </div>
-
-          <div class="delivery-options">
-            <div class="delivery-options-title">
-              Choose a delivery option:
+            <div class="product-price">
+              $${centsToDolars(product.priceCents)}
             </div>
-            ${deliveryOptionsHTML(product.id, cartItem)}
+              <div class="product-quantity">
+                <span>
+                  Quantity: <span class="quantity-label js-quantity-label-${product.id}">${cartItem.quantity}</span>
+                </span>
+                <span class="update-quantity-link link-primary js-update-link"
+                data-product-id="${product.id}">
+                  Update
+                </span>
+                <input type="number" min="0" max="100" class="quantity-input js-quantity-input-${product.id}" value="${cartItem.quantity}">
+                <span class="save-quantity-link link-primary js-save-link"
+                data-product-id="${product.id}">
+                  Save
+                </span>
+                <span class="delete-quantity-link link-primary js-delete-link" 
+                data-product-id="${product.id}">
+                  Delete
+                </span>
+              </div>
+            </div>
+
+            <div class="delivery-options">
+              <div class="delivery-options-title">
+                Choose a delivery option:
+              </div>
+              ${deliveryOptionsHTML(product.id, cartItem)}
+            </div>
           </div>
         </div>
-      </div>
-    `;
-});
+      `;
+  });
+  
+  document.querySelector('.js-order-summary')
+    .innerHTML = orderSummaryHTML;
+
+  deleteCartItem();
+  updateCartItem();
+  saveCartItem();
+  updateCartItemDeliveryOption();
+
+  document.querySelector('.js-checkout')
+  .innerHTML = countCartItems();
+}
+
 
 function deliveryOptionsHTML(productId, cartItem) {
   const today = dayjs();
@@ -156,13 +170,4 @@ function deliveryOptionsHTML(productId, cartItem) {
   return html;
 }
 
-document.querySelector('.js-order-summary')
-  .innerHTML = orderSummaryHTML;
-
-deleteCartItem();
-updateCartItem();
-saveCartItem();
-updateCartItemDeliveryOption();
-
-document.querySelector('.js-checkout')
-  .innerHTML = countCartItems();
+renderOrderSummary();
