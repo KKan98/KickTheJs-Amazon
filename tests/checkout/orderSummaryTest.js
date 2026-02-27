@@ -32,6 +32,10 @@ describe('test suite: renderOrderSummary', () => {
     renderOrderSummary();
   });
 
+  afterEach(() => {
+    testContainerElement.innerHTML = ``;
+  });
+
   it('displays the cart', () => {
     expect(document.querySelectorAll('.js-cart-item-container').length).toEqual(2);
     expect(document.querySelector(`.js-quantity-label-${productId1}`).innerText).toEqual('2');
@@ -44,8 +48,6 @@ describe('test suite: renderOrderSummary', () => {
       .toEqual(`$${centsToDollars(getProduct(productId1).priceCents)}`);
     expect(document.querySelector(`.js-product-price-${productId2}`).innerText)
       .toEqual(`$${centsToDollars(getProduct(productId2).priceCents)}`);
-    testContainerElement
-      .innerHTML = ``;
   });
 
   it('deletes the product', () => {
@@ -59,7 +61,18 @@ describe('test suite: renderOrderSummary', () => {
       .toEqual(getProduct(productId2).name);
     expect(document.querySelector(`.js-product-price-${productId2}`).innerText)
       .toEqual(`$${centsToDollars(getProduct(productId2).priceCents)}`);
+  });
 
-    testContainerElement.innerHTML = ``;
+  it('updates delivery option', () => {
+    document.querySelector(`.js-delivery-option-${productId1}-3`).click();
+    expect(document.querySelector(`.js-delivery-option-input-${productId1}-3`)
+      .checked).toEqual(true);
+    expect(cart.length).toEqual(2);
+    expect(cart[0].id).toEqual(productId1);
+    expect(cart[0].deliveryOptionId).toEqual('3');
+    expect(document.querySelector('.js-shipping-price')
+      .innerHTML).toEqual('$14.98');
+    expect(document.querySelector('.js-total-price')
+      .innerHTML).toEqual('$63.50');
   });
 });

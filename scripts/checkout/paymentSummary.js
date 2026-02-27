@@ -30,7 +30,7 @@ export default function renderPaymentSummary() {
 
     <div class="payment-summary-row">
       <div>Shipping &amp; handling:</div>
-      <div class="payment-summary-money">$${centsToDollars(shippingPriceCents)}</div>
+      <div class="payment-summary-money js-shipping-price">$${centsToDollars(shippingPriceCents)}</div>
     </div>
 
     <div class="payment-summary-row subtotal-row">
@@ -45,7 +45,7 @@ export default function renderPaymentSummary() {
 
     <div class="payment-summary-row total-row">
       <div>Order total:</div>
-      <div class="payment-summary-money">$${centsToDollars(totalCents)}</div>
+      <div class="payment-summary-money js-total-price">$${centsToDollars(totalCents)}</div>
     </div>
 
     <button class="place-order-button button-primary">
