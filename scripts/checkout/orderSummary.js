@@ -15,7 +15,9 @@ export default function renderOrderSummary() {
     const product = getProduct(cartItem.id);
     orderSummaryHTML += 
     `
-      <div class="cart-item-container js-cart-item-container-${product.id}">
+      <div class="cart-item-container 
+      js-cart-item-container
+      js-cart-item-container-${product.id}">
         <div class="delivery-date js-delivery-date-${product.id}">
           Delivery date: ${dateString}
         </div>
@@ -44,7 +46,8 @@ export default function renderOrderSummary() {
                 data-product-id="${product.id}">
                   Save
                 </span>
-                <span class="delete-quantity-link link-primary js-delete-link" 
+                <span class="delete-quantity-link link-primary js-delete-link
+                js-delete-link-${product.id}" 
                 data-product-id="${product.id}">
                   Delete
                 </span>

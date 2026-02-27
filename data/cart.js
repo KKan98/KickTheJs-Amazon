@@ -1,4 +1,6 @@
-export let cart =  JSON.parse(localStorage.getItem('cart')) || [];
+export let cart;
+
+loadFromStorage();
 
 export function addToCart(id, quantity) {
   const matchingItem = findInCart(id);
@@ -38,6 +40,10 @@ export function updateDeliveryOption(productId, deliveryOptionId) {
 
 export function findInCart(productId) {
   return cart.find((item) => item.id === productId);
+}
+
+export function loadFromStorage(){
+  return cart = JSON.parse(localStorage.getItem('cart'))  || [];
 }
 
 function saveToStorage() {
