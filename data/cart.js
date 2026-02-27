@@ -30,9 +30,9 @@ export function updateQuantity(productId, newQuantity) {
   saveToStorage();
 }
 
-export function updateDeliveryOption(productId, deliveryOption) {
+export function updateDeliveryOption(productId, deliveryOptionId) {
   const item = findInCart(productId);
-  item.deliveryOptionId = deliveryOption;
+  item.deliveryOptionId = deliveryOptionId;
   saveToStorage();
 }
 

@@ -1,17 +1,16 @@
-import { cart, countCartItems, removeFromCart, updateQuantity, updateDeliveryOption } from "../../data/cart.js";
+import { cart, removeFromCart, updateQuantity, updateDeliveryOption } from "../../data/cart.js";
 import { getProduct } from "../../data/products.js";
 import { centsToDollars } from "../utils/money.js";
-import dayjs from "https://unpkg.com/dayjs@1.11.10/esm/index.js";
-import { deliveryOptions, getDeliveryOption } from "../../data/deliveryOptions.js";
+
+import { calculateDeliveryDate, deliveryOptions, getDeliveryOption } from "../../data/deliveryOptions.js";
 import renderPaymentSummary from "./paymentSummary.js";
+import renderCheckoutHeader from "./checkoutHeader.js";
 
 export default function renderOrderSummary() {
   let orderSummaryHTML = '';
   cart.forEach((cartItem) => {
     const deliveryOption = getDeliveryOption(cartItem.deliveryOptionId);
-    const today = dayjs();
-    const deliveryDate = today.add(deliveryOption.deliveryDays, 'days');
-    const dateString = deliveryDate.format('dddd, MMMM D');
+    const dateString = calculateDeliveryDate(deliveryOption);
     
     const product = getProduct(cartItem.id);
     orderSummaryHTML += 
@@ -23,7 +22,7 @@ export default function renderOrderSummary() {
 
         <div class="cart-item-details-grid">
           <img class="product-image"
-            src="${product.image}">
+            src="${product.image}"> 
 
           <div class="cart-item-details">
             <div class="product-name">
@@ -70,16 +69,13 @@ export default function renderOrderSummary() {
   updateCartItem();
   saveCartItem();
   updateCartItemDeliveryOption();
-
-  document.querySelector('.js-checkout')
-  .innerHTML = countCartItems();
+  renderCheckoutHeader();
 }
 
 
 function removeCartItemFromDOM(productId) {
   removeFromCart(productId);
   document.querySelector(`.js-cart-item-container-${productId}`).remove();
-  document.querySelector('.js-checkout').innerHTML = countCartItems();
 }
 
 function deleteCartItem() {
@@ -89,6 +85,7 @@ function deleteCartItem() {
         const { productId } = link.dataset;
         removeCartItemFromDOM(productId);
         renderPaymentSummary();
+        renderCheckoutHeader();
       });
     });
 }
@@ -123,11 +120,10 @@ function saveCartItem() {
         else {
           document.querySelector(`.js-quantity-label-${productId}`)
             .innerHTML = newQuantity;
-          document.querySelector('.js-checkout')
-            .innerHTML = countCartItems();
         }
 
         renderPaymentSummary();
+        renderCheckoutHeader();
       });
     });
 }
@@ -136,27 +132,26 @@ function updateCartItemDeliveryOption() {
   document.querySelectorAll('.js-delivery-option')
     .forEach((deliveryOption) => {
       const { productId, deliveryOptionId } = deliveryOption.dataset;
-            deliveryOption.addEventListener('click', () => {
-          updateDeliveryOption(productId, deliveryOptionId);
-          renderOrderSummary();
-          renderPaymentSummary();
-        });
+      deliveryOption.addEventListener('click', () => {
+        updateDeliveryOption(productId, deliveryOptionId);
+        renderOrderSummary();
+        renderPaymentSummary();
+        renderCheckoutHeader();
+      });
     });
 }
 
 function deliveryOptionsHTML(productId, cartItem) {
-  const today = dayjs();
   let html = '';
   deliveryOptions.forEach((deliveryOption) => {
-    const deliveryDate = today.add(deliveryOption.deliveryDays, 'days');
-    const dateString = deliveryDate.format('dddd, MMMM D');
+    const dateString = calculateDeliveryDate(deliveryOption);
     const priceCents = deliveryOption.priceCents === 0 
       ? 'FREE'
       : `$${centsToDollars(deliveryOption.priceCents)} -` ;
     const isChecked = deliveryOption.id === cartItem.deliveryOptionId;
     html += `
       <div class="delivery-option js-delivery-option"
-      data-product-id"=${productId}"
+      data-product-id="${productId}"
       data-delivery-option-id="${deliveryOption.id}">
         <input type="radio" 
           ${isChecked ? 'checked' : ''}
