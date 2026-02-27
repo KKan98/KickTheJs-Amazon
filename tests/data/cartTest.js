@@ -57,14 +57,20 @@ describe('test suite: addToCart', () => {
   });
 
   it('updates delivery option for a product inside a cart', () => {
-    updateDeliveryOption(productId2, 3);
+    updateDeliveryOption(productId2, '3');
     expect(cart[1].id).toEqual(productId2);
-    expect(cart[1].deliveryOptionId).toEqual(3);
+    expect(cart[1].deliveryOptionId).toEqual('3');
     expect(localStorage.setItem).toHaveBeenCalledTimes(1);
   });
 
   it('updates delivery option for a product not inside a cart', () => {
-    updateDeliveryOption(productId3, 3);
+    updateDeliveryOption(productId3, '3');
+    expect(cart.length).toEqual(2);
+    expect(localStorage.setItem).toHaveBeenCalledTimes(0);
+  });
+
+  it('updates delivery option for a product inside a cart with invalid option', () => {
+    updateDeliveryOption(productId1, '4');
     expect(cart.length).toEqual(2);
     expect(localStorage.setItem).toHaveBeenCalledTimes(0);
   });

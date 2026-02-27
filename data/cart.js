@@ -1,3 +1,5 @@
+import { getDeliveryOption } from "./deliveryOptions.js";
+
 export let cart;
 
 loadFromStorage();
@@ -34,7 +36,8 @@ export function updateQuantity(productId, newQuantity) {
 
 export function updateDeliveryOption(productId, deliveryOptionId) {
   const item = findInCart(productId);
-  if(item) { 
+  const deliveryOption = getDeliveryOption(deliveryOptionId);
+  if(item && deliveryOption) { 
     item.deliveryOptionId = deliveryOptionId;
     saveToStorage();
   }

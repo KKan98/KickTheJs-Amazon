@@ -22,7 +22,7 @@ export function calculateDeliveryDate(deliveryOption) {
 
 export function getDeliveryOption(deliveryOptionId) {
   const deliveryOption = deliveryOptions.find((element) => deliveryOptionId === element.id);
-  return deliveryOption || deliveryOptions[0];
+  return deliveryOption;
 }
 
 
