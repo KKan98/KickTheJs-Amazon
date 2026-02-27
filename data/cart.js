@@ -34,8 +34,10 @@ export function updateQuantity(productId, newQuantity) {
 
 export function updateDeliveryOption(productId, deliveryOptionId) {
   const item = findInCart(productId);
-  item.deliveryOptionId = deliveryOptionId;
-  saveToStorage();
+  if(item) { 
+    item.deliveryOptionId = deliveryOptionId;
+    saveToStorage();
+  }
 }
 
 export function findInCart(productId) {

@@ -1,4 +1,4 @@
-import { addToCart, cart, loadFromStorage, removeFromCart } from "../../data/cart.js";
+import { addToCart, cart, loadFromStorage, removeFromCart, updateDeliveryOption } from "../../data/cart.js";
 
 describe('test suite: addToCart', () => {
   const productId1 = 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6';
@@ -54,5 +54,18 @@ describe('test suite: addToCart', () => {
     expect(cart[0].id).toEqual(productId1);
     expect(cart[0].quantity).toEqual(2);
     expect(localStorage.setItem).toHaveBeenCalledWith('cart',JSON.stringify(cart));
+  });
+
+  it('updates delivery option for a product inside a cart', () => {
+    updateDeliveryOption(productId2, 3);
+    expect(cart[1].id).toEqual(productId2);
+    expect(cart[1].deliveryOptionId).toEqual(3);
+    expect(localStorage.setItem).toHaveBeenCalledTimes(1);
+  });
+
+  it('updates delivery option for a product not inside a cart', () => {
+    updateDeliveryOption(productId3, 3);
+    expect(cart.length).toEqual(2);
+    expect(localStorage.setItem).toHaveBeenCalledTimes(0);
   });
 });
