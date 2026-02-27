@@ -21,3 +21,17 @@ if(centsToDollars(2000.5) === '20.01') {
 } else {
   console.log('Failed');
 }
+
+console.log('rounds down to the nearest cent');
+if(centsToDollars(2000.4) === '20.00') {
+  console.log('Passed')
+} else {
+  console.log('Failed');
+}
+
+console.log('rounds up to the nearest cent');
+if(centsToDollars(-1000) === '-10') {
+  console.log('Passed')
+} else {
+  console.log('Failed');
+}
