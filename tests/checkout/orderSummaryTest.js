@@ -1,5 +1,7 @@
 import renderOrderSummary from "../../scripts/checkout/orderSummary.js";
 import {loadFromStorage, cart } from "../../data/cart.js";
+import { getProduct } from "../../data/products.js";
+import { centsToDollars } from "../../scripts/utils/money.js";
 
 describe('test suite: renderOrderSummary', () => {
   const productId1 = 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6';
@@ -34,7 +36,14 @@ describe('test suite: renderOrderSummary', () => {
     expect(document.querySelectorAll('.js-cart-item-container').length).toEqual(2);
     expect(document.querySelector(`.js-quantity-label-${productId1}`).innerText).toEqual('2');
     expect(document.querySelector(`.js-quantity-label-${productId2}`).innerText).toEqual('1');
-
+    expect(document.querySelector(`.js-product-name-${productId1}`).innerText)
+      .toEqual(getProduct(productId1).name);
+    expect(document.querySelector(`.js-product-name-${productId2}`).innerText)
+      .toEqual(getProduct(productId2).name);
+    expect(document.querySelector(`.js-product-price-${productId1}`).innerText)
+      .toEqual(`$${centsToDollars(getProduct(productId1).priceCents)}`);
+    expect(document.querySelector(`.js-product-price-${productId2}`).innerText)
+      .toEqual(`$${centsToDollars(getProduct(productId2).priceCents)}`);
     testContainerElement
       .innerHTML = ``;
   });
@@ -46,6 +55,10 @@ describe('test suite: renderOrderSummary', () => {
     expect(document.querySelector(`.js-cart-item-container-${productId2}`)).not.toEqual(null);
     expect(cart.length).toEqual(1);
     expect(cart[0].id).toEqual(productId2);
+    expect(document.querySelector(`.js-product-name-${productId2}`).innerText)
+      .toEqual(getProduct(productId2).name);
+    expect(document.querySelector(`.js-product-price-${productId2}`).innerText)
+      .toEqual(`$${centsToDollars(getProduct(productId2).priceCents)}`);
 
     testContainerElement.innerHTML = ``;
   });
