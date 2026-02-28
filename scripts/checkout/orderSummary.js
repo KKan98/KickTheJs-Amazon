@@ -31,7 +31,7 @@ export default function renderOrderSummary() {
               ${product.name}
             </div>
             <div class="product-price js-product-price-${product.id}">
-              $${centsToDollars(product.priceCents)}
+              ${product.getPrice()}
             </div>
               <div class="product-quantity">
                 <span>
