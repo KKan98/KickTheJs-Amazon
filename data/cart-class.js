@@ -2,19 +2,19 @@ import { getDeliveryOption } from "./deliveryOptions.js";
 
 class Cart {
   cartItems;
-  localStorageKey;
+  #localStorageKey; //# means private
 
   constructor(localStorageKey) {
-    this.localStorageKey = localStorageKey;
-    this.loadFromStorage();
+    this.#localStorageKey = localStorageKey;
+    this.#loadFromStorage();
   }
 
-  loadFromStorage() {
-    return this.cartItems = JSON.parse(localStorage.getItem(this.localStorageKey))  || [];
+  #loadFromStorage() {
+    return this.cartItems = JSON.parse(localStorage.getItem(this.#localStorageKey))  || [];
   }
 
-  saveToStorage() {
-    localStorage.setItem(this.localStorageKey, JSON.stringify(this.cartItems));
+  #saveToStorage() {
+    localStorage.setItem(this.#localStorageKey, JSON.stringify(this.cartItems));
   }
 
     addToCart(id, quantity) {
@@ -23,14 +23,14 @@ class Cart {
       if(matchingItem) matchingItem.quantity += quantity;
       else this.cartItems.push({ id, quantity, deliveryOptionId });
 
-      this.saveToStorage();
+      this.#saveToStorage();
     }
 
     removeFromCart(productId) {
       this.cartItems = this.cartItems.filter((item) => {
         return item.id !== productId;
       });
-      this.saveToStorage();
+      this.#saveToStorage();
     }
 
     countCartItems() {
@@ -44,7 +44,7 @@ class Cart {
     updateQuantity(productId, newQuantity) {
       const item = this.findInCart(productId);
       if(item) item.quantity = newQuantity;
-      this.saveToStorage();
+      this.#saveToStorage();
     }
 
     updateDeliveryOption(productId, deliveryOptionId) {
@@ -52,7 +52,7 @@ class Cart {
       const deliveryOption = getDeliveryOption(deliveryOptionId);
       if(item && deliveryOption) { 
         item.deliveryOptionId = deliveryOptionId;
-        this.saveToStorage();
+        this.#saveToStorage();
         }
     }
 
@@ -63,8 +63,6 @@ class Cart {
 
 const cart = new Cart('cart-oop');
 const businessCart = new Cart('cart-business');
-
-
 
 console.log(cart, businessCart);
 console.log(businessCart instanceof Cart);
