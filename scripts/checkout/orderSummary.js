@@ -1,14 +1,14 @@
-import { cart, removeFromCart, updateQuantity, updateDeliveryOption } from "../../data/cart.js";
 import { getProduct } from "../../data/products.js";
 import { centsToDollars } from "../utils/money.js";
 
 import { calculateDeliveryDate, deliveryOptions, getDeliveryOption } from "../../data/deliveryOptions.js";
 import renderPaymentSummary from "./paymentSummary.js";
 import renderCheckoutHeader from "./checkoutHeader.js";
+import { cart } from "../../data/cart-class.js";
 
 export default function renderOrderSummary() {
   let orderSummaryHTML = '';
-  cart.forEach((cartItem) => {
+  cart.cartItems.forEach((cartItem) => {
     const deliveryOption = getDeliveryOption(cartItem.deliveryOptionId);
     const dateString = calculateDeliveryDate(deliveryOption);
     
@@ -77,7 +77,7 @@ export default function renderOrderSummary() {
 
 
 function removeCartItemFromDOM(productId) {
-  removeFromCart(productId);
+  cart.removeFromCart(productId);
   document.querySelector(`.js-cart-item-container-${productId}`).remove();
 }
 
@@ -118,7 +118,7 @@ function saveCartItem() {
           return alert('Quantity number should be between 0 and 100. Please choose applicable number.');
         }
 
-        updateQuantity(productId, newQuantity);
+        cart.updateQuantity(productId, newQuantity);
         if(newQuantity === 0) removeCartItemFromDOM(productId)
         else {
           document.querySelector(`.js-quantity-label-${productId}`)
@@ -136,7 +136,7 @@ function updateCartItemDeliveryOption() {
     .forEach((deliveryOption) => {
       const { productId, deliveryOptionId } = deliveryOption.dataset;
       deliveryOption.addEventListener('click', () => {
-        updateDeliveryOption(productId, deliveryOptionId);
+        cart.updateDeliveryOption(productId, deliveryOptionId);
         renderOrderSummary();
         renderPaymentSummary();
         renderCheckoutHeader();

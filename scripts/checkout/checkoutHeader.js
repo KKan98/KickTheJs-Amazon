@@ -1,4 +1,4 @@
-import { countCartItems } from "../../data/cart.js";
+import { cart } from "../../data/cart-class.js";
 
 export default function renderCheckoutHeader() {
   const html = `
@@ -12,7 +12,7 @@ export default function renderCheckoutHeader() {
 
       <div class="checkout-header-middle-section">
         Checkout (<a class="return-to-home-link"
-          href="amazon.html">${countCartItems()}</a>)
+          href="amazon.html">${cart.countCartItems()}</a>)
       </div>
 
       <div class="checkout-header-right-section">

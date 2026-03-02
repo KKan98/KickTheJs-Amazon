@@ -1,4 +1,4 @@
-import { addToCart, countCartItems } from '../data/cart.js';
+import { cart } from '../data/cart-class.js';
 import { products } from '../data/products.js';
 let productsHTML = '';
 updateCartQuantity();
@@ -64,7 +64,7 @@ productsGridElement.innerHTML = productsHTML;
 
 function updateCartQuantity() {
   document.querySelector('.js-cart-quantity')
-    .innerHTML = countCartItems() === 0 ? '' : countCartItems();
+    .innerHTML = cart.countCartItems() === 0 ? '' : cart.countCartItems();
 }
 
 let addedMessageTimeoutId = {};
@@ -90,7 +90,7 @@ document.querySelectorAll('.js-add-to-cart-button')
       const quantitySelectorElement = document.querySelector(`.js-quantity-selector-${productId}`);
       const quantity = Number(quantitySelectorElement.value);
 
-      addToCart(productId, quantity);
+      cart.addToCart(productId, quantity);
       updateCartQuantity();
       displayAddedCheckmark(productId);
     });

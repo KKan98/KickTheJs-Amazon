@@ -1,4 +1,4 @@
-import { cart, countCartItems } from "../../data/cart.js";
+import { cart } from "../../data/cart-class.js";
 import { getDeliveryOption } from "../../data/deliveryOptions.js";
 import { getProduct } from "../../data/products.js";
 import { centsToDollars } from "../utils/money.js";
@@ -6,7 +6,7 @@ import { centsToDollars } from "../utils/money.js";
 export default function renderPaymentSummary() {
   let totalPriceCents = 0;
   let shippingPriceCents = 0;
-  cart.forEach((cartItem) => {
+  cart.cartItems.forEach((cartItem) => {
     const product = getProduct(cartItem.id);
     totalPriceCents += product.priceCents * cartItem.quantity
 
@@ -24,7 +24,7 @@ export default function renderPaymentSummary() {
     </div>
 
     <div class="payment-summary-row">
-      <div>Items (${countCartItems()}):</div>
+      <div>Items (${cart.countCartItems()}):</div>
       <div class="payment-summary-money">$${centsToDollars(totalPriceCents)}</div>
     </div>
 
