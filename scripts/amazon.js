@@ -1,7 +1,5 @@
 import { addToCart, countCartItems } from '../data/cart.js';
 import { products } from '../data/products.js';
-import { centsToDollars } from './utils/money.js';
-
 let productsHTML = '';
 updateCartQuantity();
 
@@ -45,7 +43,7 @@ products.forEach((product) => {
       </div>
       
       ${product.extraInfoHTML()}
-      
+
       <div class="product-spacer"></div>
 
       <div class="added-to-cart js-added-to-cart-${product.id}">
