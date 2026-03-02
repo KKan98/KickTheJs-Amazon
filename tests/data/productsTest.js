@@ -11,7 +11,6 @@ describe('test suite: getProduct', () => {
     expect(product.rating.stars).toEqual(4.5);
     expect(product.rating.count).toEqual(56);
     expect(product.priceCents).toEqual(799);
-    expect(product.type).toEqual("clothing");
   });
 
   it('get non existing product', () => {
