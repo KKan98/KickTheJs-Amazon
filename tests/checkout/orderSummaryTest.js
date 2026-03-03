@@ -1,5 +1,5 @@
 import renderOrderSummary from "../../scripts/checkout/orderSummary.js";
-import { getProduct } from "../../data/products.js";
+import { getProduct, loadProducts } from "../../data/products.js";
 import { centsToDollars } from "../../scripts/utils/money.js";
 import { cart } from "../../data/cart-class.js";
 
@@ -7,6 +7,12 @@ describe('test suite: renderOrderSummary', () => {
   const productId1 = 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6';
   const productId2 = '15b6fc6f-327a-4ec4-896f-486349e85a3d';
   const testContainerElement = document.querySelector('.js-test-container');
+
+  beforeAll((done) => {
+    loadProducts(() => {
+      done();
+    });
+  });
 
   beforeEach(() => {
     spyOn(localStorage, 'setItem');
