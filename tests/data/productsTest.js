@@ -1,11 +1,10 @@
-import { Appliance, Clothing, getProduct, Product } from "../../data/products.js";
-import { loadProducts } from "../../data/products.js";
+import { Appliance, Clothing, getProduct, loadProductsFetch, Product } from "../../data/products.js";
 
 describe('test suite: getProduct', () => {
   const productId3 = '83d4ca15-0f35-48f5-b7a3-1ea210004f2e';
 
   beforeAll((done) => {
-    loadProducts(() => {
+    loadProductsFetch().then(() => {
       done();
     });
   });

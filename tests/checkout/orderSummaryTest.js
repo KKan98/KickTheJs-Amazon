@@ -1,5 +1,5 @@
 import renderOrderSummary from "../../scripts/checkout/orderSummary.js";
-import { getProduct, loadProducts } from "../../data/products.js";
+import { getProduct, loadProductsFetch } from "../../data/products.js";
 import { centsToDollars } from "../../scripts/utils/money.js";
 import { cart } from "../../data/cart-class.js";
 
@@ -9,7 +9,7 @@ describe('test suite: renderOrderSummary', () => {
   const testContainerElement = document.querySelector('.js-test-container');
 
   beforeAll((done) => {
-    loadProducts(() => {
+    loadProductsFetch().then(() => {
       done();
     });
   });
