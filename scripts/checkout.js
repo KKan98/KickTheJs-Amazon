@@ -14,8 +14,8 @@ async function loadPage() {
     await new Promise((resolve, reject) => {
       //throw '';
       loadCart(() => {
-        reject('error3');
-        //resolve();
+        //reject('error3');
+        resolve();
       });
     });
   } catch(e) {

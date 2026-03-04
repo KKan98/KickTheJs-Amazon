@@ -1,5 +1,6 @@
 import { cart } from "../../data/cart-class.js";
 import { getDeliveryOption } from "../../data/deliveryOptions.js";
+import { addOrder } from "../../data/orders.js";
 import { getProduct } from "../../data/products.js";
 import { centsToDollars } from "../utils/money.js";
 
@@ -39,20 +40,49 @@ export default function renderPaymentSummary() {
     </div>
 
     <div class="payment-summary-row">
+    </div>
       <div>Estimated tax (10%):</div>
       <div class="payment-summary-money">$${centsToDollars(taxCents)}</div>
-    </div>
 
     <div class="payment-summary-row total-row">
       <div>Order total:</div>
       <div class="payment-summary-money js-total-price">$${centsToDollars(totalCents)}</div>
     </div>
 
-    <button class="place-order-button button-primary">
+    <button class="place-order-button button-primary js-place-order">
       Place your order
     </button>
   `
 
   document.querySelector('.js-payment-summary')
     .innerHTML = paymentSummaryHTML;
+
+  document.querySelector('.js-place-order')
+    .addEventListener('click', async () => {
+      try {
+        const response = await fetch('https://supersimplebackend.dev/orders', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            cart: cart.cartItems.map((item) => {
+              return {
+                productId: item.id,
+                quantity: item.quantity,
+                deliveryOptionId: item.deliveryOptionId
+              }
+            })
+          })
+        });
+
+      const order = await response.json();
+      addOrder(order);
+    
+      } catch (error) {
+        console.log('Unexpected error. Try again later.', error)
+      }
+
+      window.location.href = 'orders.html'
+    });
 }
