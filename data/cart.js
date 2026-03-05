@@ -55,7 +55,7 @@ function saveToStorage() {
   localStorage.setItem('cart', JSON.stringify(cart));
 }
 
-
+/*
 export function loadCart(fun) {
   const xhr = new XMLHttpRequest();
   xhr.addEventListener('load', () => {
@@ -65,4 +65,15 @@ export function loadCart(fun) {
   });
   xhr.open('GET', 'https://supersimplebackend.dev/cart');
   xhr.send();
+}*/
+
+export async function loadCartFetch() {
+  const promise = await fetch('https://supersimplebackend.dev/cart')
+    .then((response) => {
+      return response.text();
+    }).then((data) => {
+      cart = data;
+      console.log(cart);
+    })
+    return promise;
 }
