@@ -1,10 +1,11 @@
 import { cart } from "../../data/cart-class.js";
 import { getDeliveryOption } from "../../data/deliveryOptions.js";
-import { addOrder } from "../../data/orders.js";
+import orders from "../../data/orders.js";
 import { getProduct } from "../../data/products.js";
 import { centsToDollars } from "../utils/money.js";
 
 export default function renderPaymentSummary() {
+  console.log(orders);
   let totalPriceCents = 0;
   let shippingPriceCents = 0;
   cart.cartItems.forEach((cartItem) => {
@@ -77,7 +78,7 @@ export default function renderPaymentSummary() {
         });
 
       const order = await response.json();
-      addOrder(order);
+      orders.addOrder(order);
     
       } catch (error) {
         console.log('Unexpected error. Try again later.', error)

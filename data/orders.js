@@ -1,11 +1,25 @@
-export let orders = JSON.parse(localStorage.getItem('orders')) || [];
+class Order {
+  #localStorageKey;
+  #orderItems;
 
-export function addOrder(order) {
-  orders.unshift(order);
-  console.log(orders);
-  saveToStorage();
+  constructor(localStorageKey) {
+    this.#localStorageKey = localStorageKey;
+    this.#loadFromStorage();
+  }
+
+  addOrder(order) {
+    this.#orderItems.unshift(order);
+    this.#saveToStorage();
+  }
+
+  #saveToStorage() {
+    localStorage.setItem(this.#localStorageKey, JSON.stringify(this.#orderItems));
+  }
+
+  #loadFromStorage() {
+    this.#orderItems = JSON.parse(localStorage.getItem(this.#localStorageKey)) || [];
+  }
 }
 
-function saveToStorage() {
-  localStorage.setItem('orders', JSON.stringify(orders));
-}
+const orders = new Order('orders');
+export default orders;
