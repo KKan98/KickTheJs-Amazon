@@ -1,6 +1,8 @@
-class Order {
+import { centsToDollars } from "../scripts/utils/money.js";
+
+class Orders {
   #localStorageKey;
-  #orderItems;
+  orderItems;
 
   constructor(localStorageKey) {
     this.#localStorageKey = localStorageKey;
@@ -8,18 +10,22 @@ class Order {
   }
 
   addOrder(order) {
-    this.#orderItems.unshift(order);
+    this.orderItems.unshift(order);
     this.#saveToStorage();
   }
 
   #saveToStorage() {
-    localStorage.setItem(this.#localStorageKey, JSON.stringify(this.#orderItems));
+    localStorage.setItem(this.#localStorageKey, JSON.stringify(this.orderItems));
   }
 
   #loadFromStorage() {
-    this.#orderItems = JSON.parse(localStorage.getItem(this.#localStorageKey)) || [];
+    this.orderItems = JSON.parse(localStorage.getItem(this.#localStorageKey)) || [];
+  }
+
+  calculateTotalCost(order) {
+    return centsToDollars(order.totalCostCents);
   }
 }
 
-const orders = new Order('orders');
+const orders = new Orders('orders');
 export default orders;
