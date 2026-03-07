@@ -1,4 +1,5 @@
 import { centsToDollars } from "../scripts/utils/money.js";
+import { cart } from "./cart-class.js";
 
 class Orders {
   #localStorageKey;
@@ -12,6 +13,7 @@ class Orders {
   addOrder(order) {
     this.orderItems.unshift(order);
     this.#saveToStorage();
+    cart.clearCart();
   }
 
   #saveToStorage() {

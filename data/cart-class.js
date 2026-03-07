@@ -59,6 +59,11 @@ class Cart {
     findInCart(productId) {
       return this.cartItems.find((item) => item.id === productId);
     }
+
+    clearCart() {
+      this.cartItems = [];
+      this.#saveToStorage();
+    }
 }
 
 export const cart = new Cart('cart-oop');
