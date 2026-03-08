@@ -61,12 +61,13 @@ function renderProducts(order) {
         <div class="product-quantity">
           Quantity: ${productItem.quantity}
         </div>
-        <button class="buy-again-button button-primary">
+        <button class="buy-again-button button-primary js-buy-again-button js-buy-again-button-${order.id}-${product.id}"
+        data-product-id="${product.id}"
+        data-order-id="${order.id}">
           <img class="buy-again-icon" src="images/icons/buy-again.png">
-          <span class="buy-again-message js-buy-again-button"
-          data-product-id="${product.id}"
-          data-order-id="${order.id}">
+          <span class="buy-again-message">
           Buy it again</span>
+          <span class="buy-again-message-clicked">✓ Added</span>
         </button>
       </div>
 
@@ -82,6 +83,7 @@ function renderProducts(order) {
   return productsHTML;
 }
 
+const timeoutIds = {};
 function buyAgain() {
   document.querySelectorAll('.js-buy-again-button')
     .forEach((button) => {
@@ -90,6 +92,15 @@ function buyAgain() {
         const { orderId } = button.dataset;
         cart.addToCart(productId, 1);
         renderOrdersHeader();
+
+        const buttonElement = document.querySelector(`.js-buy-again-button-${orderId}-${productId}`);
+        buttonElement.classList.add('buy-again-button-clicked');
+
+        clearTimeout(timeoutIds[productId]);
+        timeoutIds[productId] =  setTimeout(() => {
+          buttonElement.classList.remove('buy-again-button-clicked');
+        }, 1000);
+        console.log(timeoutIds);
       });
     });
 }

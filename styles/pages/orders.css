@@ -151,6 +151,21 @@
   margin-right: 15px;
 }
 
+.buy-again-icon-clicked,
+.buy-again-message-clicked {
+  display: none;
+}
+
+.buy-again-button-clicked .buy-again-icon,
+.buy-again-button-clicked .buy-again-message {
+  display: none;
+}
+
+.buy-again-button-clicked .buy-again-icon-clicked,
+.buy-again-button-clicked .buy-again-message-clicked {
+  display: initial;
+}
+
 .product-actions {
   align-self: start;
 }
