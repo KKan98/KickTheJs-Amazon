@@ -1,5 +1,5 @@
 import renderOrdersPage from "./orders/ordersPage.js";
-import renderOrdersHeader from "./orders/ordersHeader.js";
+import renderAmazonHeader from "./amazonHeader.js";
 import { loadProductsFetch } from "../data/products.js";
 
 async function loadPage() { 
@@ -9,7 +9,7 @@ async function loadPage() {
     throw('Unexpected error happend. Please try again later.', error);
   }
 
-  renderOrdersHeader();
+  renderAmazonHeader();
   renderOrdersPage();
 }
 

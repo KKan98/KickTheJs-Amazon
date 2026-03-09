@@ -1,6 +1,6 @@
-import { cart } from "../../data/cart-class.js";
+import { cart } from "../data/cart-class.js";
 
-export default function renderOrdersHeader() {
+export default function renderAmazonHeader() {
   const html = `
     <div class="amazon-header-left-section">
       <a href="amazon.html" class="header-link">
@@ -33,6 +33,6 @@ export default function renderOrdersHeader() {
     </div>
   `
 
-  document.querySelector('.js-orders-header')
+  document.querySelector('.js-amazon-header')
     .innerHTML = html;
 }

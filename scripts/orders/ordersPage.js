@@ -1,7 +1,7 @@
 import orders from "../../data/orders.js";
 import { getProduct } from "../../data/products.js";
 import { cart } from "../../data/cart-class.js";
-import renderOrdersHeader from "./ordersHeader.js";
+import renderAmazonHeader from "../amazonHeader.js";
 import { formatMonthDay } from "../utils/day.js";
 
 export default async function renderOrdersPage() {
@@ -91,7 +91,7 @@ function buyAgain() {
         const { productId } = button.dataset;
         const { orderId } = button.dataset;
         cart.addToCart(productId, 1);
-        renderOrdersHeader();
+        renderAmazonHeader();
 
         const buttonElement = document.querySelector(`.js-buy-again-button-${orderId}-${productId}`);
         buttonElement.classList.add('buy-again-button-clicked');
