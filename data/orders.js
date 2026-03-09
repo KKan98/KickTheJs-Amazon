@@ -28,11 +28,14 @@ class Orders {
     return centsToDollars(order.totalCostCents);
   }
 
-  filterProducts(orderId, productId) {
-    const order = this.orderItems.find((order) => {
+  findOrder(orderId) {
+    return this.orderItems.find((order) => {
       return order.id === orderId;
     });
+  }
 
+  findProduct(orderId, productId) {
+    const order = this.findOrder(orderId);
     const product = order?.products.find((product) => {
       return product.productId === productId;
     });
