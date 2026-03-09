@@ -1,13 +1,13 @@
 import orders from "../../data/orders.js";
-import dayjs from "https://unpkg.com/dayjs@1.11.10/esm/index.js";
 import { getProduct } from "../../data/products.js";
 import { cart } from "../../data/cart-class.js";
 import renderOrdersHeader from "./ordersHeader.js";
+import { formatMonthDay } from "../utils/day.js";
 
 export default async function renderOrdersPage() {
   let orderPageHTML = '';
   orders.orderItems.forEach((order) => {
-    const orderPlacedDate = dayjs(order.orderTime).format('MMMM D');
+    const orderPlacedDate = formatMonthDay(order.orderTime);
     orderPageHTML += `
       <div class="order-container">
         <div class="order-header">
@@ -56,7 +56,7 @@ function renderProducts(order) {
           ${product.name}
         </div>
         <div class="product-delivery-date">
-          Arriving on: ${dayjs(estimatedDeliveryTime).format('MMMM D')}
+          Arriving on: ${formatMonthDay(estimatedDeliveryTime)}
         </div>
         <div class="product-quantity">
           Quantity: ${productItem.quantity}

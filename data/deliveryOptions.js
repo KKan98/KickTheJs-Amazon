@@ -1,4 +1,4 @@
-import dayjs from "https://unpkg.com/dayjs@1.11.10/esm/index.js";
+import { formatWeekdayMonthDay, skipWeekend } from "../scripts/utils/day.js";
 
 export const deliveryOptions = [{
   id: '1',
@@ -15,24 +15,11 @@ export const deliveryOptions = [{
 }];
 
 export function calculateDeliveryDate(deliveryOption) {
-    const today = dayjs();
-    const deliveryDate = isWeekend(today, deliveryOption);
-    return deliveryDate.format('dddd, MMMM D');
+    const deliveryDate = skipWeekend(deliveryOption);
+    return formatWeekdayMonthDay(deliveryDate);
 }
 
 export function getDeliveryOption(deliveryOptionId) {
   const deliveryOption = deliveryOptions.find((element) => deliveryOptionId === element.id);
   return deliveryOption;
-}
-
-
-
-function isWeekend(today, deliveryOption) {
-  let deliveryDate = today;
-    for(let i = 0; i < deliveryOption.deliveryDays; i++) {
-      deliveryDate = deliveryDate.add(1, 'days');
-      if(deliveryDate.format('dddd') === 'Saturday') i--;
-      else if(deliveryDate.format('dddd') === 'Sunday') i--;
-    }
-    return deliveryDate;
 }

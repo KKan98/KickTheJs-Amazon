@@ -27,6 +27,18 @@ class Orders {
   calculateTotalCost(order) {
     return centsToDollars(order.totalCostCents);
   }
+
+  filterProducts(orderId, productId) {
+    const order = this.orderItems.find((order) => {
+      return order.id === orderId;
+    });
+
+    const product = order?.products.find((product) => {
+      return product.productId === productId;
+    });
+
+    return product;
+  }
 }
 
 const orders = new Orders('orders');
