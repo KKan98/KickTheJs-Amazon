@@ -12,7 +12,7 @@ export default function renderAmazonHeader() {
     </div>
 
     <div class="amazon-header-middle-section">
-      <input class="search-bar" type="text" placeholder="Search">
+      <input class="search-bar js-search-bar" type="text" placeholder="Search">
 
       <button class="search-button js-search-button">
         <img class="search-icon" src="images/icons/search-icon.png">
@@ -35,4 +35,17 @@ export default function renderAmazonHeader() {
 
   document.querySelector('.js-amazon-header')
     .innerHTML = html;
+
+    
+  document.querySelector('.js-search-button')
+    .addEventListener('click', handleSearch);
+
+  document.body.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') handleSearch();
+  })
+}
+
+function handleSearch() {
+  const searchValue = document.querySelector('.js-search-bar').value;
+  window.location.href = `amazon.html?search=${searchValue}`;
 }
