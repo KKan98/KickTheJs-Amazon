@@ -64,6 +64,12 @@ class Cart {
       this.cartItems = [];
       this.#saveToStorage();
     }
+
+    displayCartItemsAmount() {
+      const count = this.countCartItems();
+
+      return count === 0 ? '' : count;
+    }
 }
 
 export const cart = new Cart('cart-oop');

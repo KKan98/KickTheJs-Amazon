@@ -14,7 +14,7 @@ export default function renderAmazonHeader() {
     <div class="amazon-header-middle-section">
       <input class="search-bar" type="text" placeholder="Search">
 
-      <button class="search-button">
+      <button class="search-button js-search-button">
         <img class="search-icon" src="images/icons/search-icon.png">
       </button>
     </div>
@@ -27,7 +27,7 @@ export default function renderAmazonHeader() {
 
       <a class="cart-link header-link" href="checkout.html">
         <img class="cart-icon" src="images/icons/cart-icon.png">
-        <div class="cart-quantity">${cart.countCartItems()}</div>
+        <div class="cart-quantity js-cart-quantity">${cart.displayCartItemsAmount()}</div>
         <div class="cart-text">Cart</div>
       </a>
     </div>
