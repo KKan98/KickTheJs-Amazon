@@ -9,7 +9,7 @@ export default async function renderOrdersPage() {
   orders.orderItems.forEach((order) => {
     const orderPlacedDate = formatMonthDay(order.orderTime);
     orderPageHTML += `
-      <div class="order-container">
+      <div class="order-container js-order-container">
         <div class="order-header">
           <div class="order-header-left-section">
             <div class="order-date">
@@ -48,17 +48,18 @@ function renderProducts(order) {
     const product = getProduct(productItem.productId);
     productsHTML += `
       <div class="product-image-container">
-        <img src="${product.image}">
+        <img class="js-product-image-${product.id}-${order.id}"
+          src="${product.image}">
       </div>
 
-      <div class="product-details">
-        <div class="product-name">
+      <div class="product-details js-product-details">
+        <div class="product-name js-product-name-${product.id}-${order.id}">
           ${product.name}
         </div>
-        <div class="product-delivery-date">
+        <div class="product-delivery-date js-product-delivery-time-${product.id}-${order.id}">
           Arriving on: ${formatMonthDay(estimatedDeliveryTime)}
         </div>
-        <div class="product-quantity">
+        <div class="product-quantity js-product-quantity-${product.id}-${order.id}">
           Quantity: ${productItem.quantity}
         </div>
         <button class="buy-again-button button-primary js-buy-again-button js-buy-again-button-${order.id}-${product.id}"
@@ -72,7 +73,8 @@ function renderProducts(order) {
       </div>
 
       <div class="product-actions">
-        <a href="tracking.html?orderId=${order.id}&productId=${product.id}">
+        <a href="tracking.html?orderId=${order.id}&productId=${product.id}"
+          class="js-go-to-tracking-page-${order.id}-${product.id}">
           <button class="track-package-button button-secondary">
             Track package
           </button>
