@@ -209,7 +209,12 @@
   margin-top: 11px;
   margin-bottom: 15px;
 }
-
+.place-order-button:disabled {
+  background-color: #ccc;
+  color: #666;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
 .quantity-input {
   width: 30px;
   display: none;
