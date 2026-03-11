@@ -6,10 +6,10 @@ export default function renderProductsGrid() {
   const url = new URL(window.location.href);
   const searchParam = url.searchParams.get('search') || '';
   history.replaceState(null, '', 'amazon.html');
-
   let productsHTML = '';
   products.forEach((product) => {
-    if(product.name.toLowerCase().includes(searchParam.toLowerCase())) {
+    const matchesSearch = product.name.toLowerCase().includes(searchParam.toLowerCase()) || product.keywords.some(keyword => keyword.toLowerCase().includes(searchParam.toLowerCase()));
+    if(matchesSearch) {
       productsHTML += `
         <div class="product-container">
           <div class="product-image-container">
